@@ -9,6 +9,6 @@ These are *all* the topics on Lopez Crawl Directive to take you from zero to her
 
 Besides that, you will need some reference lists and cheat sheets to help you around writing your own Directives. These are listed below:
 
-* List of transformers.
+* [List of transformers](./List-of-transformers)
 * The Standard Library.
 
