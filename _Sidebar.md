@@ -1,6 +1,6 @@
 [Home](./)
 
-Quickstart
+[Quickstart](./Quickstart)
 
 [Lopez Crawl Directives](./Lopez-Crawl-Directives)
 - [Boundaries and seeds](./Boundaries-and-seeds:-controlling-what-to-crawl)
