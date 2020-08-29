@@ -23,6 +23,9 @@ allow "^https://github\.com/tokahuke/lopez/"; // this is a regular expression
 // But don't let it browse every tiny commit in history:
 disallow "/([a-f0-9]{40})"; // commit hashes in the URL
 
+// Start from the repo homepage:
+seed "https://github.com/tokahuke/lopez";
+
 // set a quota of 500 pages only (you can try with more later...)
 set quota = 500;
 
@@ -44,16 +47,65 @@ select in "lopez/issues" span.State {
 }
 ```
 
+## Before you run...
+
+Before going all crazy downloading pages, it is a good idea to *test* the configuration to see if everything is in place. It can be very frustrating to discover that you committed a typo... 10000 pages in! Don't worry. Lopez has got your back. Here, we will introduce two handy commands for debugging configurations: `validate` and `test`.
+
+To `validate` the configuration, just write
+```bash
+lopez validate main.lcd
+```
+When you run the above command, you will see a message of "valid configuration" printed on the screen. If Lopez finds any errors, you will see a summary with the errors that Lopez has found. Go back and figure out what is wrong (and rinse and repeat, if necessary). 
+
+The `validate` command may be useful for finding simple errors, but it does not say anything about how Lopez with behave _exactly_ when crawling a webpage. Here is where `test` comes in handy. This command allows you to test your configuration against a supplied URL, like the URL for issue number 6: https://github.com/tokahuke/lopez/issues/6. Test to see what happens when Lopez crawls this page:
+```bash
+lopez main.lcd "https://github.com/tokahuke/lopez/issues/6"
+```
+You will see that it will show a bunch of stats on the page, includin the value of the analyses in the file. I encourage you to play around with other URLs, even with ones which are outside the repository.
+
 ## Running the crawl
 
 Now, it is finally time to call Lopez into action. We need to tell Lopez three things:
-1. Which file to use as configuration file. That is `main.lcd` in our case.
+1. Which file to use as configuration file.
 2. The _name_ of the crawl. This is a short, descriptive and unique name identifying the crawl, which will be used for
    * retrieving information from the database. Remember that the same database can store multiple crawl waves.
    * resuming you crawl if you decide to stop early.
 3. The keys to the server: where is it? what is the name of the database? user name? password?
 
-Ooops! Dinner time.
+The first one is easy: `main.lcd`, the file we created in the last session. The second one requires a bit of creativity. Therefore, let's be uncreative and call this crawl `tutorial`. The third is a bit more involved. I give _two_ alternatives.
+
+### Alternative 1: use environment variables
+
+Most knobs in `lopez` can be set via [environment variables](https://en.wikipedia.org/wiki/Environment_variable). However, the number of variables can get quite out of hand (even a few start becoming a pain to type al the time). Enter the `.env` file: a file to set all environment variables and load them all at once. In our case, the `.env` file will contain only the variables that configure Lopez' connection to Postgres. Therefore, create a `.env` file in the same folder as `main.lcd` with the following content:
+```bash
+export DB_HOST=localost # or domain name, or IP address if you are using a service
+export DB_DBNAME=lopez # you can choose the name of the db. It will be created if it doesn't exist
+export DB_USER=lopez # the user you decided to use in the beginning of this guide
+export DB_PASSWORD=**your passwd here** # the password you have chosen
+```
+To load the variables, it is as simple as running
+``` bash
+source .env
+```
+Note that this needs to be done once per terminal session.
+
+Now, with everything in place, just do:
+```bash
+lopez run main.lcd tutorial
+```
+And the crawl is on!
+
+### Alternative 2: a lot of parameters
+
+If environment variables are not your cup of tea (maybe you should just get used to the concept), no problem! Almost every knob for Lopez has a corresponding command line flag. In fact, you can make the whole crawl work in only a single command! To put everything in a single _line_ would be to stretch a little, so we use line breaks (`\`) for quality of life:
+```bash
+lopes run main.lcd tutorial \
+    --host localost         \
+    --dbname lopez          \
+    --user lopez            \
+    --password **your passwd here**
+```
+You can just substitute the password in the command above, type it and the crawl is on! However, you may find that it becomes tedious to write these big and redundant commands all the time. 
 
 ## Retrieving some actual information
 
