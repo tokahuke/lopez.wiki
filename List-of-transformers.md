@@ -28,6 +28,10 @@ Note: unless explicitly specified, all transformers return `null` on a `null` in
 * `each(other-transformer)`: maps a given transformer over each element of an array.
 * `filter(other-transformer)`: tests if the supplied transformer returns `true` or `false` (or `null`) for each element in an array and retains only those which tested `true`.
 
+## String manipulation
+
+* `pretty`: this is a best effort to remove whitespace from text. It will remove extra spaces and tabs between words as well as extra line breaks between paragraphs. In addition, it will append a trailing line break to the final paragraph (if there is one), since this is ["best practice"](https://unix.stackexchange.com/questions/18743/whats-the-point-in-adding-a-new-line-to-the-end-of-a-file). One more thing, Windows users: all carriage returns will be stripped out of the text.
+
 ## Regular expressions
 
 * `capture "[a-z]+"`: returns one match of the regular expression to input text, or `null` if the regular expression does not match the text at all. A match is a map mapping the identification of the _capture groups_ to the captured parts. The key "0" indicates the match of the _while_ regular expression. For example, suppose the regular expression is `"http(s)?://(?P<domain>[^/]+)/"` and the input text is `"http://example.org/"`, then the output will be the map `{"0": "http://example.org", "domain": "example.org"}`
