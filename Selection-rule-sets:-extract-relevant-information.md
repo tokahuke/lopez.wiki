@@ -40,7 +40,7 @@ select h2 {
 ```
 Here, `all-captures` returns all occurrences of "duck" in the text of each h2 as a list. Then, _after aggregation_, the result, which is a list of lists, is flattened (transformed in a single list) and counted.
 
-The list of transformers is substantially bigger than that of aggregators or extractors. Therefore, we have created a reference page only for them.
+The list of transformers is substantially bigger than that of aggregators or extractors. Therefore, we have created [a reference page](./List-of-transformers) only for them.
 
 ## Types and the type system
 
