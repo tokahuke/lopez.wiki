@@ -18,7 +18,7 @@ CREATE USER lopez WITH CREATEDB, PASSWORD '**your passwd here**';
 Now, let's find something to crawl... let's see... ah! What about the `lopez` repository here in GitHub? There are not that many pages and it can prove useful. In a suitable folder create the following file and give it the name `main.lcd`:
 ```
 // Tell lopez to stay within the repository
-allow "^https://github\.com/tokahuke/lopez/"; // this is a regular expression
+allow "^https://github\.com/tokahuke/lopez(:?/|$)"; // this is a regular expression
 
 // But don't let it browse every tiny commit in history:
 disallow "/([a-f0-9]{40})"; // commit hashes in the URL
@@ -32,7 +32,7 @@ set quota = 500;
 // Now, let's make some "very interesting analysis":
 
 // In the wiki pages, get the h1 headers:
-select in "lopez/wiki" h1 {
+select in "lopez/wiki" .repository-content h1 {
    wiki-title: first(text);
 }
 
@@ -109,4 +109,59 @@ You can just substitute the password in the command above, type it and the crawl
 
 ## Retrieving some actual information
 
+Now that you have put Lopez to work, it is time to grab a cup of coffee and relax a bit. Crawls, even small ones, like this, take time to finish. However, with a good Internet connection, your crawl should be ready in a couple of minutes. You will know as soon as Lopez yields the command line back to you.
+
+Now, connect to your database using any SQL client and let's do some queries. First, let's see if we have it any bad pages, pages which got a    
+404, or worse, a 500 error from the server. To list these pages, you can use the following query: 
+```pgsql
+select
+    page_url,
+    status_code
+from
+    named_status
+where
+   wave_name = 'tutorial' and status_code >= 400;
+```
+And, sure enough, you will find that there _are_ indeed some broken pages. These correspond to the pages where you need to be logged in to view the actual contents.
+
+Ok, so... on to the analyses. What about the issues? Which were actually crawled? You can find that using the `named_analyses` view, like so:
+```pgsql
+select
+    page_url,
+    result
+from
+    named_analyses
+where
+    wave_name = 'tutorial' and analysis_name = 'issue-title';
+```
+With a bit more of SQL, you can even pair titles and status:
+```pgsql
+with titles as (
+    select
+        page_url,
+        result as title
+    from
+        named_analyses
+    where
+        wave_name = 'tutorial' and analysis_name = 'issue-title'
+), status as (
+    select
+        page_url,
+        result as status
+    from
+        named_analyses
+    where
+        wave_name = 'tutorial' and analysis_name = 'issue-status'
+) select
+    page_url,
+    title,
+    status
+from
+    titles join status using (page_url);
+```
+
+As you can see, you have very broad control over crawl data in Postgres. Your post-processing options are virtually unlimited.
+
 ## Now, it's your turn!
+
+After you finish playing around with the data in _my_ repository, you are able to start crawling the wider Web. If you want to get more into Lopez, this Wiki is the place to start. In special, check out the documentation on [Lopez Crawl Directives](./Lopez-Crawl-Directives), the language in which crawl configurations are written, and the documentation on the database structure. <!-- TODO: missing link -->
