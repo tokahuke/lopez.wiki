@@ -21,12 +21,14 @@ Currently, these are the supported aggregators:
 * `first(extractor)`: retrieves only the first element in the selection and applies the extractor to it. If the selection is empty, this aggregator evaluates to `null`.
 * `collect(extractor)`: retrieves all the elements in the selection, applying the extractor to each element and puts all values in an array.
 
-And these are the supported extractors:
+And this is a list of the most common extractors:
 * `name`: retrieves the name of the element as a string. A `ul` element yields the value `"ul"`, an `a` yields `"a"` and so on... 
 * `text`: retrieves the inner text of the element, removing all HTML markup. If the text is divided in multiple chunks, all the chunks are joined by a single empty space.
 * `html`: retrieves the whole element HTML as text. 
 * `inner-html`: the whole element HTML as text, _not including the element itself_, just its child nodes.
 * `attr "an-attribute"`: retrieves the value of an attribute of a given element, if present, else, returns `null`. For example, `attr "href"` retrieves the `href` attribute when applied to an anchor (`a` elements), that is, where a given link points to.
+
+You can find a complete list of all supported extractors [here](./List-of-extractors).
 
 ## Transformers
 
