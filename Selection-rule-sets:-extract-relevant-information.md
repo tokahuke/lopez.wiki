@@ -15,11 +15,13 @@ Now, let's dive into the syntax of the named rules, which operates on the select
 
 The core of the name rule is an _aggregator_. Aggregators are functions that map a selection, an abstract collection of HTML elements, into a single value. On the other hand, extractors are functions that _extract_ useful information from an element in the selection. Aggregators and extractors are used in tandem to extract information not from a single element, but from the whole selection.
 
-Currently, these are the supported aggregators:
+Here is a small list of the most common aggregators to get you started:
 * `count`: counts the number of elements in the selection.
 * `count(extractor)`: counts the number of instances that the extractor evaluates to `true`.
 * `first(extractor)`: retrieves only the first element in the selection and applies the extractor to it. If the selection is empty, this aggregator evaluates to `null`.
 * `collect(extractor)`: retrieves all the elements in the selection, applying the extractor to each element and puts all values in an array.
+
+You can find a complete list of all supported aggregators [here](./List-of-aggregators).
 
 And this is a list of the most common extractors:
 * `name`: retrieves the name of the element as a string. A `ul` element yields the value `"ul"`, an `a` yields `"a"` and so on... 
@@ -42,7 +44,7 @@ select h2 {
 ```
 Here, `all-captures` returns all occurrences of "duck" in the text of each h2 as a list. Then, _after aggregation_, the result, which is a list of lists, is flattened (transformed in a single list) and counted.
 
-The list of transformers is substantially bigger than that of aggregators or extractors. Therefore, we have created [a reference page](./List-of-transformers) only for them.
+You can find a complete list of all transformers [here](./List-of-transformers).
 
 ## Types and the type system
 
