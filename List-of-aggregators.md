@@ -9,6 +9,6 @@ Aggregators are functions that summarize a collection of JSON values into a sing
 * `group(extractor, aggregator)`: applies the aggregator only on the group which evaluate to the same result when the extractor is applied. The result is returned as a map where the extracted values are the keys and the aggregated results are the values. For example, the rule below returns a map from element name to the number of times that that element appears in the whole webpage:
 ```
 select * {
-   class-frequency: group(name, count);
+   element-type-frequency: group(name, count);
 }
 ```
