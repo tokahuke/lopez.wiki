@@ -7,6 +7,7 @@ Note: unless explicitly specified, all transformers return `null` on a `null` in
 * `is-null`: tests if the input value is `null`, returning `true` if it is.
 * `is-not-null`: tests if the input value is `null`, returning `false` if it is.
 * `hash`: transforms a given `string` into a "characteristic number" representative of the whole string, but small (8 bytes long). This is *not* a [cryptographic hash](https://en.wikipedia.org/wiki/Cryptographic_hash_function), but then again, this is not our use case, is it? The exact algorithm used is [SipHash24](https://en.wikipedia.org/wiki/SipHash).
+* `not`: negates a Boolean value. This transformer _also_ returns `null` on a `null` input.
 
 ## Numeric transformers
 
@@ -25,8 +26,8 @@ Note: unless explicitly specified, all transformers return `null` on a `null` in
 * `get "a key"`: gets the corresponding value of the supplied key in a map. It returns `null` if the key is not present.
 * `get 12`: gets the element in the specified position in an array. It returns `null` if the index is out of bounds. The _first_ position is _zero_.
 * `flatten`: flattens an array of array (a 2d array) into a single array (a 1d array) containing all the elements from all given arrays.
-* `each(other-transformer)`: maps a given transformer over each element of an array.
-* `filter(other-transformer)`: tests if the supplied transformer returns `true` or `false` (or `null`) for each element in an array and retains only those which tested `true`.
+* `each(other-transformer)`: maps a given transformer over each element of an array. For example, `classes each(length)` returns an array with the length of each CSS class in each element. On a map, this operates over the _values_ of each pair.
+* `filter(other-transformer)`: tests if the supplied transformer returns `true` or `false` (or `null`) for each element in an array and retains only those which tested `true`. For example, `classes filter(length less-than 5)` returns an array containing only the CSS classes with less than 5 characters. On a map, this operates over the _values_ of each pair.
 
 ## String manipulation
 
