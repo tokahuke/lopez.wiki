@@ -46,6 +46,16 @@ Here, `all-captures` returns all occurrences of "duck" in the text of each h2 as
 
 You can find a complete list of all transformers [here](./List-of-transformers).
 
+### The `!explode` pseudo-transformer
+
+When passing arrays from a transformer _to_ an aggregator, you can use the pseudo-transformer `!explode` to indicate that, instead of passing the _whole_ array to the aggregator as a single element, _each_ element of the array should be passed individually. This has an effect that is very similar to `flatten`, but connects the "extractor realm" to the "aggregator realm". A simple application of this is shown below:
+```
+select * {
+   all-classes: distinct(classes !explode);
+}
+```
+This rule collects all _distinct_ classes in the webpage. If the rule were written `distinct(classes)`, the effect would be to collect all distinct _arrays_ of classes, which is not what we want.
+
 ## Types and the type system
 
 As you may have noticed, there are lots of values flying around while a rule is in action. All these values are actually only instances of JSON objects, a ubiquitous data format in the Web. Contrary to the general philosophy of JSON, though, rules are _strongly typed_. Each aggregator, extractor and transformer output predetermined types for each input type. If some incompatibility is found when validating the crawl configuration, you will get a "type error' message. This is far better than to discover you fell into a type trap ten thousands pages into a crawl.
