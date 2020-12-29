@@ -59,7 +59,7 @@ When you run the above command, you will see a message of "valid configuration" 
 
 The `validate` command may be useful for finding simple errors, but it does not say anything about how Lopez with behave _exactly_ when crawling a webpage. Here is where `test` comes in handy. This command allows you to test your configuration against a supplied URL, like the URL for issue number 6: https://github.com/tokahuke/lopez/issues/6. Test to see what happens when Lopez crawls this page:
 ```bash
-lopez main.lcd "https://github.com/tokahuke/lopez/issues/6"
+lopez test main.lcd "https://github.com/tokahuke/lopez/issues/6"
 ```
 You will see that it will show a bunch of stats on the page, includin the value of the analyses in the file. I encourage you to play around with other URLs, even with ones which are outside the repository.
 
